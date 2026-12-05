@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.5a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.4.5a1) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.4.4a1...0.4.5a1)
+
+**Merged pull requests:**
+
+- fix: dictionary-backed reply words for de-DE, nl-NL and it-IT [\#17](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/17) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.4.4a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.4.4a1) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.4.3a1...0.4.4a1)
