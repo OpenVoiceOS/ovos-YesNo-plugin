@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.3a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.4.3a1) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.4.2a1...0.4.3a1)
+
+**Merged pull requests:**
+
+- fix: the longest matching entry decides [\#14](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/14) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.4.2a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.4.2a1) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.4.1a1...0.4.2a1)
