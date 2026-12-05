@@ -9,7 +9,7 @@ from ovos_yes_no import HeuristicYesNoEngine
 
 
 class TestLongestEntryDecides(unittest.TestCase):
-    """When two entries of a word list match at the same position, the longer one decides."""
+    """A yes entry inside a no phrase is not a yes, wherever the no phrase is in its list."""
 
     def test_dutch_no_phrase_after_its_prefix(self):
         # nl-NL lists "niet" before "niet mee eens", and "mee eens" is a yes entry
@@ -37,3 +37,14 @@ class TestLongestEntryDecides(unittest.TestCase):
             with self.subTest(sentence=sentence):
                 self.assertIs(shipped.yes_or_no("frage", sentence, "de-de"), expected)
                 self.assertIs(moved.yes_or_no("frage", sentence, "de-de"), expected)
+
+    def test_neutral_no_word_after_a_no_phrase_stays_no(self):
+        # the double-negative check reads the no entry in file order, not the longest one
+        engine = HeuristicYesNoEngine()
+        for sentence, lang in (("non estou de acordo é mentira", "gl-es"),
+                               ("non estou de acordo, erro", "gl-es"),
+                               ("non estou dacordo está errado", "gl-es"),
+                               ("non estou de acordo é incorrecto", "gl-es"),
+                               ("niet waar, fout", "nl-nl")):
+            with self.subTest(sentence=sentence):
+                self.assertIs(engine.yes_or_no("question", sentence, lang), False)
