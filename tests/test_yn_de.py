@@ -2,7 +2,10 @@ import json
 import os.path
 import unittest
 
+import pytest
+
 from ovos_yes_no import HeuristicYesNoEngine
+from sentence_rows import ENGINE, EXPECTED, sentence_rows
 
 
 class TestYesNoGermanInOrdnung(unittest.TestCase):
@@ -28,3 +31,24 @@ class TestYesNoGermanInOrdnung(unittest.TestCase):
             with self.subTest(sentence=sentence):
                 res = self.engine.yes_or_no("frage", sentence, "de-de")
                 self.assertFalse(res, f"Expected False for '{sentence}'")
+
+
+# Rows that the German word lists do not answer correctly: (key, sentence) -> the answer the engine gives.
+KNOWN_WRONG = {
+    ("yes", "das ist positiv"): None,
+    ("yes", "Ich stimme zu"): None,
+    ("yes", "bestätigt"): None,
+    ("yes", "In der Tat"): None,
+    ("yes", "er lügt nicht"): False,
+    ("no", "ich bin nicht einverstanden"): True,
+    ("no", "nicht einverstanden"): True,
+    ("no", "nein, ich hasse es offensichtlich"): True,
+    ("no", "das ist sicherlich unerwünscht"): None,
+    ("no", "er lügt"): None,
+    ("no", "falsche Antwort"): None,
+}
+
+
+@pytest.mark.parametrize("key,sentence", sentence_rows("de", KNOWN_WRONG))
+def test_de_row(key, sentence):
+    assert ENGINE.yes_or_no("frage", sentence, "de-de") is EXPECTED[key]
