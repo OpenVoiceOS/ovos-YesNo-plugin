@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.4a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.4.4a1) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.4.3a1...0.4.4a1)
+
+**Merged pull requests:**
+
+- fix: kab-DZ word list entries carry an export prefix [\#16](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/16) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.4.3a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.4.3a1) (2026-12-05)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.4.2a1...0.4.3a1)
