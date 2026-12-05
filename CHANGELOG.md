@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.2a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.4.2a1) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.4.1a1...0.4.2a1)
+
+**Merged pull requests:**
+
+- fix: de-DE "nicht in ordnung" is a no [\#12](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/12) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: match capitalized word lists; a yes inside a no phrase isn't a yes [\#9](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/9) ([mikejgray](https://github.com/mikejgray))
+
 ## [0.4.1a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.4.1a1) (2026-10-20)
 
 [Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.4.0a1...0.4.1a1)
