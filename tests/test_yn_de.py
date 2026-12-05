@@ -36,12 +36,8 @@ class TestYesNoGermanInOrdnung(unittest.TestCase):
 # Rows that the German word lists do not answer correctly: (key, sentence) -> the answer the engine gives.
 KNOWN_WRONG = {
     ("yes", "das ist positiv"): None,
-    ("yes", "Ich stimme zu"): None,
     ("yes", "bestätigt"): None,
-    ("yes", "In der Tat"): None,
     ("yes", "er lügt nicht"): False,
-    ("no", "ich bin nicht einverstanden"): True,
-    ("no", "nicht einverstanden"): True,
     ("no", "nein, ich hasse es offensichtlich"): True,
     ("no", "das ist sicherlich unerwünscht"): None,
     ("no", "er lügt"): None,
