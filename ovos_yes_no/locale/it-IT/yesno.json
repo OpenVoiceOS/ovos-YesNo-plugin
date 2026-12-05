@@ -11,7 +11,6 @@
     "Concordo",
     "Sono d'accordo",
     "D'accordo",
-    "Infatti",
     "Ovvio"
   ],
   "no": [
@@ -22,7 +21,7 @@
     "nah",
     "Non credo",
     "Non concordo",
-    "Non sono d'accordo"
+    "non (?:[^ ,]+ ){0,3}d'accordo"
   ],
   "neutral_yes": [
     "Per favore",
