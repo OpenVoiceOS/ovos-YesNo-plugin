@@ -24,8 +24,10 @@ class HeuristicYesNoEngine(YesNoEngine):
             if os.path.isfile(fname):
                 with open(fname, encoding="utf-8") as f:
                     lang = standardize_lang_tag(lang)
-                    # normalize() lowercases the response, so the word lists must be lowercase too
-                    self.resources[lang] = {key: [w.lower() for w in words] for key, words in json.load(f).items()}
+                    # normalize() lowercases the response, so the word lists must be lowercase too.
+                    # A regex alternation takes its first match, so the longest entry goes first.
+                    self.resources[lang] = {key: sorted((w.lower() for w in words), key=len, reverse=True)
+                                            for key, words in json.load(f).items()}
 
     @staticmethod
     def normalize(text: str, lang: str):
