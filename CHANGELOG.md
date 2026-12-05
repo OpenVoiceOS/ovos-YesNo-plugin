@@ -1,12 +1,70 @@
 # Changelog
 
-## [Unreleased](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/HEAD)
+## [0.4.5a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.4.5a1) (2026-12-05)
 
-[Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/8a36d59d4d771b336ead672d8341539802197c32...HEAD)
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.4.4a1...0.4.5a1)
 
 **Merged pull requests:**
 
-- feat: modernize YesNo plugin to current OVOS standards [\#1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/1) ([JarbasAl](https://github.com/JarbasAl))
+- fix: dictionary-backed reply words for de-DE, nl-NL and it-IT [\#17](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/17) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.4.4a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.4.4a1) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.4.3a1...0.4.4a1)
+
+**Merged pull requests:**
+
+- fix: kab-DZ word list entries carry an export prefix [\#16](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/16) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.4.3a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.4.3a1) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.4.2a1...0.4.3a1)
+
+**Merged pull requests:**
+
+- fix: the longest matching entry decides [\#14](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/14) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.4.2a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.4.2a1) (2026-12-05)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.4.1a1...0.4.2a1)
+
+**Merged pull requests:**
+
+- fix: de-DE "nicht in ordnung" is a no [\#12](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/12) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- fix: match capitalized word lists; a yes inside a no phrase isn't a yes [\#9](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/9) ([mikejgray](https://github.com/mikejgray))
+
+## [0.4.1a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.4.1a1) (2026-10-20)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.4.0a1...0.4.1a1)
+
+**Merged pull requests:**
+
+- fix: allow ovos-plugin-manager 3 [\#10](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/10) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- feat: add Galician yesno.json [\#8](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/8) ([mikejgray](https://github.com/mikejgray))
+
+## [0.4.0a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.4.0a1) (2026-08-30)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.3.1a2...0.4.0a1)
+
+**Merged pull requests:**
+
+- feat: add Kabyle \(kab-DZ\) yes/no vocabulary [\#6](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/6) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.3.1a2](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.3.1a2) (2026-08-01)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.3.1a1...0.3.1a2)
+
+**Merged pull requests:**
+
+- docs: rewrite README in Simplified Technical English [\#4](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/4) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.3.1a1](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/tree/0.3.1a1) (2026-04-08)
+
+[Full Changelog](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/compare/0.3.0...0.3.1a1)
+
+**Merged pull requests:**
+
+- refactor: drop stopwords [\#2](https://github.com/OpenVoiceOS/ovos-YesNo-plugin/pull/2) ([JarbasAl](https://github.com/JarbasAl))
 
 
 

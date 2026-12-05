@@ -24,7 +24,8 @@ class HeuristicYesNoEngine(YesNoEngine):
             if os.path.isfile(fname):
                 with open(fname, encoding="utf-8") as f:
                     lang = standardize_lang_tag(lang)
-                    self.resources[lang] = json.load(f)
+                    # normalize() lowercases the response, so the word lists must be lowercase too
+                    self.resources[lang] = {key: [w.lower() for w in words] for key, words in json.load(f).items()}
 
     @staticmethod
     def normalize(text: str, lang: str):
@@ -39,13 +40,9 @@ class HeuristicYesNoEngine(YesNoEngine):
         if lang.startswith("en"):
             text = text.replace("don't", "do not")
 
-        stopwords = ["the"]
-        if lang.startswith("pt"):
-            stopwords = ["esta", "está", "estás", "é", "de", "com", "são"]
-        words = [w for w in word_tokenize(text) if w not in stopwords]
-        return " ".join(words)
+        return " ".join(word_tokenize(text))
 
-    def _match_lang(self, lang: str) -> Optional[str]:
+    def _match_lang(self, lang: str) -> str:
         """Find the best matching language in self.resources.
 
         Args:
@@ -57,14 +54,14 @@ class HeuristicYesNoEngine(YesNoEngine):
         lang = standardize_lang_tag(lang)
         if lang not in self.resources:
             best_lang = None
-            best_dist = 10000000
+            best_dist = 100000
             for candidate in self.resources.keys():
                 dist = tag_distance(lang, candidate)
                 if dist < best_dist:
                     best_lang = candidate
                     best_dist = dist
             if best_dist > 10:
-                return None
+                raise ValueError(f"Unsupported language: {lang!r}. Available: {list(self.resources.keys())}")
             lang = best_lang
         return lang
 
@@ -79,10 +76,8 @@ class HeuristicYesNoEngine(YesNoEngine):
         Returns:
             True if response indicates yes, False if no, None if neutral/unclear
         """
-        lang = lang or "en-us"
+        lang = lang or "en-US"
         lang = self._match_lang(lang)
-        if lang is None:
-            return None
         text = self.normalize(response, lang)
 
         # if user says yes but later says no, he changed his mind mid-sentence
@@ -98,9 +93,16 @@ class HeuristicYesNoEngine(YesNoEngine):
         neutral_yes_pattern = re.compile(r'\b(?:' + '|'.join(neutral_yes_words) + r')\b') if neutral_yes_words else None
         neutral_no_pattern = re.compile(r'\b(?:' + '|'.join(neutral_no_words) + r')\b') if neutral_no_words else None
 
-        # Match yes words
+        # Match yes words, except inside a "no" phrase: "sono d'accordo" within "non sono d'accordo".
+        # An alternation takes its first match, so the span pattern puts the longest entry first.
+        # The length is that of the entry text: an entry that is itself an alternation can still shadow.
+        no_span_pattern = re.compile(
+            r'\b(?:' + '|'.join(sorted(self.resources[lang]["no"], key=len, reverse=True)) + r')\b')
+        no_spans = [m.span() for m in no_span_pattern.finditer(text)]
         for match in yes_pattern.finditer(text):
             idx = match.start()
+            if any(start <= idx and match.end() <= end for start, end in no_spans):
+                continue
             if idx >= best:
                 best = idx
                 res = True
@@ -111,15 +113,18 @@ class HeuristicYesNoEngine(YesNoEngine):
             if idx >= best:
                 best = idx
 
-                # Handle double negatives (e.g., "not a lie")
-                double_negatives = [
-                    f"{match.group()} {neutral}"
-                    for neutral in self.resources[lang].get("neutral_no", [])
-                ]
-                for pattern in double_negatives:
-                    if re.search(re.escape(pattern), text):
-                        res = True
+                # Handle double negatives (e.g., "not a lie", "not lying")
+                # Use a proximity pattern: no-word followed by neutral_no within
+                # 5 tokens, allowing connective words between them.
+                no_word = re.escape(match.group())
+                double_neg = False
+                for neutral in self.resources[lang].get("neutral_no", []):
+                    pattern = rf"\b{no_word}\b(?:\s+\S+){{0,1}}\s+\b{re.escape(neutral)}\b"
+                    if re.search(pattern, text):
+                        double_neg = True
                         break
+                if double_neg:
+                    res = True
                 else:
                     res = False
 
