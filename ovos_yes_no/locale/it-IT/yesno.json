@@ -10,6 +10,8 @@
     "Corretto",
     "Concordo",
     "Sono d'accordo",
+    "D'accordo",
+    "Infatti",
     "Ovvio"
   ],
   "no": [
@@ -18,6 +20,7 @@
     "negativo",
     "no no",
     "nah",
+    "Non credo",
     "Non concordo",
     "Non sono d'accordo"
   ],

@@ -9,7 +9,6 @@ KNOWN_WRONG = {
     ("yes", "correct, hij liegt"): None,
     ("yes", "het is geen leugen"): None,
     ("yes", "hij liegt niet"): False,
-    ("yes", "je hebt gelijk"): None,
     ("yes", "jij hebt geen ongelijk"): None,
     ("no", "dat is zeker onwenselijk"): None,
     ("no", "hij liegt"): None,
