@@ -3,9 +3,8 @@ import os.path
 import re
 from typing import Optional
 
-from langcodes import tag_distance
+from linguatag import closest_lang, standardize_lang
 from ovos_plugin_manager.templates.agents import YesNoEngine
-from ovos_utils.lang import standardize_lang_tag
 from quebra_frases import word_tokenize
 
 
@@ -23,7 +22,7 @@ class HeuristicYesNoEngine(YesNoEngine):
             fname = f"{locale}/{lang}/yesno.json"
             if os.path.isfile(fname):
                 with open(fname, encoding="utf-8") as f:
-                    lang = standardize_lang_tag(lang)
+                    lang = standardize_lang(lang, macro=True)
                     # normalize() lowercases the response, so the word lists must be lowercase too
                     self.resources[lang] = {key: [w.lower() for w in words] for key, words in json.load(f).items()}
 
@@ -51,16 +50,10 @@ class HeuristicYesNoEngine(YesNoEngine):
         Returns:
             Best matching language tag or None if no close match found
         """
-        lang = standardize_lang_tag(lang)
+        lang = standardize_lang(lang, macro=True)
         if lang not in self.resources:
-            best_lang = None
-            best_dist = 100000
-            for candidate in self.resources.keys():
-                dist = tag_distance(lang, candidate)
-                if dist < best_dist:
-                    best_lang = candidate
-                    best_dist = dist
-            if best_dist > 10:
+            best_lang = closest_lang(lang, list(self.resources))
+            if best_lang is None:
                 raise ValueError(f"Unsupported language: {lang!r}. Available: {list(self.resources.keys())}")
             lang = best_lang
         return lang
