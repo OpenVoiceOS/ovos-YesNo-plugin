@@ -130,7 +130,7 @@ Decision rules (in order):
    `neutral_yes` and `neutral_no` words are considered as weak signals.
 4. **Default.** No recognised word → return `None`.
 
-Language matching uses `langcodes.tag_distance` to find the closest available
+Language matching uses `linguatag.closest_lang` to find the closest available
 locale, so `en-AU` silently falls back to `en-US`.
 
 ## Supported Languages

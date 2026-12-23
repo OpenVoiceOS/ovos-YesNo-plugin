@@ -20,7 +20,7 @@ dependencies = [
     "ovos-plugin-manager>=2.4.0a1",
     "ovos-utils>=0.8.0",
     "quebra-frases>=0.3.0",
-    "langcodes>=3.0.0"
+    "linguatag>=7.5.13a1"
 ]
 dynamic = ["version"]
 
