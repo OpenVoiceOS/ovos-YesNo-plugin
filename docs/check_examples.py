@@ -87,6 +87,7 @@ for page in PAGES:
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 conf = json.loads(re.search(r"^```json\n(.*?)^```", readme, re.S | re.M)[1])
 check(conf == {"skills": {"ask_yesno_plugin": name}}, "README.md: mycroft.conf block", "config")
+check(f"| `skills.ask_yesno_plugin` | `{name}` |" in readme, "README.md: default in the key table", "config")
 
 usage = (ROOT / "docs" / "usage.md").read_text(encoding="utf-8")
 check(f"| `{group}` | `{name}` | `{target}` |" in usage, "docs/usage.md: entry point row", "entry point")
@@ -111,6 +112,12 @@ for tag, reply, got, correct in table("docs/matching.md", "known-wrong"):
           f"docs/matching.md: known-wrong row {tag} {reply!r}", "known-wrong rows")
 
 lists = {path.parent.name: json.loads(path.read_text(encoding="utf-8")) for path in LOCALE.glob("*/yesno.json")}
+english = lists["en-US"]
+list_rows = table("docs/matching.md", "lists")
+check({row[0] for row in list_rows} == set(english), "docs/matching.md: list names", "lists")
+for key, content, _ in list_rows:
+    example = re.search(r"`([^`]+)`", content + "`")
+    check(example is not None and example[1] in english.get(key, []), f"docs/matching.md: list row {key}", "lists")
 rows = table("docs/languages.md", "languages")
 for tag, used, neutral_yes, neutral_no, tested in rows:
     if used == "none":

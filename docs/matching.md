@@ -32,6 +32,7 @@ Each row is a test sentence of the repository.
 
 Each language has one `yesno.json` file with these lists. `neutral_yes` and `neutral_no` are optional.
 
+<!-- table: lists -->
 | List | Content | When it counts |
 |---|---|---|
 | `yes` | Direct yes words, such as `yeah` | Always, except inside a `no` entry |
@@ -58,7 +59,7 @@ flowchart TD
 ```
 
 1. The engine selects the word lists for the language tag. See [Languages](languages.md).
-2. It removes each single letter from `a` to `z`, in either case, that has white space on both sides.
+2. It removes a single letter from `a` to `z`, in either case, that has white space on both sides. Of two such letters in a row, it removes only the first.
 3. It collapses white space and changes the text to lower case.
 4. For English, it replaces `don't` with `do not`.
 5. It splits the text into words and punctuation, and joins the parts with spaces.

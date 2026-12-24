@@ -60,9 +60,9 @@ The file has the keys `yes` and `no`, and optionally `neutral_yes` and `neutral_
 
 - An entry is a regular expression. Escape a character such as `.` when you mean the character itself.
 - The text that an entry matches starts and ends with a letter or a digit. The engine matches entries between word boundaries.
-- Do not write a single letter from `a` to `z` as a separate word inside an entry. The engine removes such words from the reply.
+- Do not write a single letter from `a` to `z` as a separate word inside an entry. The engine can remove such a word from the reply, and then the entry does not match.
 - Write each `neutral_no` entry as plain words, because the double negative rule reads it as plain text.
-- Capital letters have no effect. The engine changes entries and replies to lower case.
+- Capital letters in words have no effect, because the engine changes entries and replies to lower case. Do not use an escape with a capital letter, such as `\S` or `\W`. In lower case it has a different meaning. Write a set such as `[^ ]` instead.
 
 Test the double negatives of the language, because their word order differs between languages. Put test sentences in `tests/test_sentences_<code>.json`, under the keys `yes`, `no` and `null`. Load them in a `tests/test_yn_<code>.py` module.
 
