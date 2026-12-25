@@ -25,7 +25,7 @@ uv pip install --python .venv/bin/python ruff
 python3 docs/check_examples.py            # README and docs against the sources
 ```
 
-CI also runs these reusable workflows of `OpenVoiceOS/gh-automations`:
+CI also runs these files of `.github/workflows/`. Each one calls a reusable workflow of `OpenVoiceOS/gh-automations`:
 
 - `coverage.yml`: at least 80 percent coverage of `ovos_yes_no`.
 - `opm-check.yml`: the plugin manager finds and loads `ovos-yes-no-plugin`.
