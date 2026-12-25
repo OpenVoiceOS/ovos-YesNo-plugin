@@ -1,0 +1,49 @@
+{
+  "yes": [
+    "ih",
+    "wah",
+    "iḥ",
+    "sentem",
+    "ihh",
+    "ihih",
+    "yettwasentem",
+    "iṣeḥḥa",
+    "wufqeɣ",
+    "qebleɣ",
+    "s tidet",
+    "d tidet"
+  ],
+  "no": [
+    "ala",
+    "mačči",
+    "uhu",
+    "mačči akken",
+    "uhuḥ",
+    "ur wufqeɣ ara",
+    "ur qbileɣ ara",
+    "ur iṣeḥḥa ara"
+  ],
+  "neutral_yes": [
+    "ttxil-k",
+    "yerbeḥ",
+    "iban akk",
+    "iban kan",
+    "ilaq",
+    "ilaqen",
+    "iban",
+    "d tidet",
+    "ttxil-m",
+    "deg leɛnaya-k",
+    "ma ulac aɣilif"
+  ],
+  "neutral_no": [
+    "ur ilaq ara",
+    "ur yelhi ara",
+    "ur nlaq ara",
+    "d tikerkas",
+    "iskiddib",
+    "tuccḍa",
+    "d tuccḍa",
+    "yeɣleḍ"
+  ]
+}

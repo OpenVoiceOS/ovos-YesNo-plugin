@@ -16,7 +16,9 @@
     "es ist keine Lüge",
     "er lügt nicht",
     "du liegst nicht falsch",
-    "du liegst nicht falsch"
+    "du liegst nicht falsch",
+    "in ordnung",
+    "In Ordnung"
   ],
   "no": [
     "NEIN",
@@ -37,7 +39,9 @@
     "es ist eine Lüge",
     "du liegst falsch",
     "Das ist ein Fehler",
-    "falsche Antwort"
+    "falsche Antwort",
+    "nicht in ordnung",
+    "das ist nicht in ordnung"
   ],
   "null": [
     "Bohnen"
